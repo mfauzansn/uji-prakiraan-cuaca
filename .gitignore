@@ -1,0 +1,11 @@
+warehouse.duckdb*
+data/mentah/
+dbt_cuaca/target/
+dbt_cuaca/logs/
+dbt_cuaca/dbt_packages/
+dbt_cuaca/.user.yml
+logs/
+__pycache__/
+.pytest_cache/
+.venv/
+.env

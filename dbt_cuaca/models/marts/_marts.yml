@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: fct_prakiraan_harian
+    data_tests:
+      - unique_kombinasi: { arguments: { kolom: [adm4, diambil, tanggal] } }
+    columns:
+      - { name: hari_ke_depan, data_tests: [{ accepted_values: { arguments: { values: [0, 1, 2, 3], quote: false } } }] }
+  - name: fct_aktual_harian
+    data_tests:
+      - unique_kombinasi: { arguments: { kolom: [adm4, tanggal] } }
+  - name: mart_penilaian
+    data_tests:
+      - unique_kombinasi: { arguments: { kolom: [adm4, diambil, tanggal] } }
+  - name: mart_ketepatan
+    columns:
+      - { name: hari_ke_depan, data_tests: [unique, not_null] }

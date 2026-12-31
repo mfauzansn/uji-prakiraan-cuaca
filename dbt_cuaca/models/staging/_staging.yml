@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: cuaca
+    schema: raw_cuaca
+    tables:
+      - name: prakiraan
+        description: Prakiraan BMKG per tiga jam, dari arsip harian.
+      - name: aktual
+        description: Cuaca harian dari NASA POWER. Nilai -999 berarti belum ada data.
+
+models:
+  - name: stg_bmkg__prakiraan
+    data_tests:
+      - unique_kombinasi: { arguments: { kolom: [adm4, diambil, waktu_lokal] } }
+    columns:
+      - { name: suhu, data_tests: [not_null] }
+  - name: stg_nasa__aktual
+    data_tests:
+      - unique_kombinasi: { arguments: { kolom: [adm4, tanggal] } }
