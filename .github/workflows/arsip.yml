@@ -1,0 +1,27 @@
+# Sudah siap pakai. Aktifkan di hari pertama: prakiraan yang tidak disimpan hari ini tidak bisa diambil lagi.
+# Tahap 6: ganti dengan pipeline lengkap yang juga membangun mart dan laporannya.
+name: arsip
+on:
+  schedule:
+    - cron: "5 23 * * *"    # 06.05 WIB
+  workflow_dispatch:
+permissions:
+  contents: write           # untuk menyimpan data/prakiraan/
+concurrency: arsip
+jobs:
+  arsip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - run: pip install requests==2.34.2
+      - run: make arsip
+      - name: simpan arsip
+        if: always()        # satu kota gagal tidak boleh membuang kota lain yang sudah terambil
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/prakiraan
+          git diff --cached --quiet || (git commit -m "Arsip prakiraan hari ini" && git push)

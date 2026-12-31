@@ -1,0 +1,16 @@
+# Tiap push dan pull request: tes ingest, lalu seluruh pipeline dengan data contoh kecil dari repo.
+name: ci
+on:
+  pull_request:
+  push:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: make uji
+      - run: make semua-contoh

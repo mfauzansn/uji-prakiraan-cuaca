@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: cuaca
+    schema: raw_cuaca
+    tables:
+      - name: prakiraan
+        description: Prakiraan BMKG per tiga jam, dari arsip harian.
+
+models:
+  - name: stg_bmkg__prakiraan
+    columns:
+      - { name: suhu, data_tests: [not_null] }

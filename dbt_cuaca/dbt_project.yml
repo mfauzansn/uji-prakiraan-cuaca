@@ -1,0 +1,23 @@
+name: uji_prakiraan
+version: "1.0.0"
+config-version: 2
+profile: uji_prakiraan
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+vars:
+  hujan_mm: 1          # sehari dianggap hujan kalau curahnya 1 mm atau lebih
+  hari_minimal: 14     # di bawah ini, angka ketepatannya belum layak disimpulkan
+
+models:
+  uji_prakiraan:
+    staging: { +materialized: view, +schema: staging }
+    marts: { +materialized: table, +schema: marts }
+seeds:
+  uji_prakiraan: { +schema: seeds, +column_types: { adm4: varchar } }
+
+flags:
+  send_anonymous_usage_stats: false
