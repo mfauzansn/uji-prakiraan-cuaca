@@ -51,7 +51,7 @@ Patokan artinya tebakan paling sederhana: cuaca sama seperti sehari sebelum prak
 
 ## Contoh hasil jadi
 
-Branch [`contoh-jadi`](../../tree/contoh-jadi) berisi satu cara menyelesaikannya. Buka sesudah kamu mencoba tiap tahap sendiri. Kalau dipakai untuk
+Branch [`contoh-jadi`](https://github.com/mfauzansn/uji-prakiraan-cuaca/tree/contoh-jadi) berisi satu cara menyelesaikannya. Buka sesudah kamu mencoba tiap tahap sendiri. Kalau dipakai untuk
 portofolio, tulis bagian mana yang kamu kerjakan dan apa yang kamu ubah, karena itulah yang ditanyakan saat interview.
 
 ## Sumber data
