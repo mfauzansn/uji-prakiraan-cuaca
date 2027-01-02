@@ -1,6 +1,6 @@
 # Seberapa tepat prakiraan cuaca BMKG?
 
-Arsip prakiraan 31 Des 2026 sampai 1 Jan 2027: 2 hari di enam kota.
+Arsip prakiraan 31 Des 2026 sampai 2 Jan 2027: 3 hari di enam kota.
 
 **Belum ada yang bisa dinilai.** Cuaca yang benar-benar terjadi baru terbit di NASA POWER beberapa hari kemudian. Arsipnya terus bertambah tiap hari.
 
